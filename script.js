@@ -57,7 +57,7 @@ const HUES = [0, 8, 28, 45];
 function fire(x, y, h) { for (let i = 0; i < 90; i++) { const a = Math.random()*6.283, s = 1+Math.random()*5.5; P.push({x, y, vx: Math.cos(a)*s, vy: Math.sin(a)*s, l: 1, h: h + Math.random()*18}); } }
 function rocket() { const top = innerHeight*(.1+Math.random()*.35);
   P.push({x: innerWidth*(.1+Math.random()*.8), y: innerHeight, vx: (Math.random()-.5)*2, vy: -Math.sqrt(2*.16*(innerHeight-top)), l: 1, h: HUES[Math.floor(Math.random()*HUES.length)], up: true}); }
-function show() { for (let i = 0; i < 14; i++) setTimeout(rocket, i*260 + Math.random()*150); }
+function show() { for (let i = 0; i < 8; i++) setTimeout(rocket, i*260 + Math.random()*150); }
 function step(p, add) { p.x += p.vx; p.y += p.vy;
   if (p.up) { p.vy += .16;
     for (let i = 0; i < 4; i++) add.push({x: p.x, y: p.y + i*3, vx: (Math.random()-.5)*1.4, vy: 1+Math.random()*2, l: .55, h: p.h + Math.random()*30});
@@ -111,7 +111,7 @@ function drag(o, slot) { o.onpointerdown = e => { e.preventDefault();
     const onTree = v.type === "pointerup" && y > 8 && y < 86 && Math.abs(x - 50) < 6 + (y - 8) * .54 && v.clientY < $("chest").getBoundingClientRect().top + 20;
     o.classList.remove("drag"); o.style.translate = ""; tree.style.zIndex = "";
     if (onTree) { o.style.left = x + "%"; o.style.top = y + "%"; tree.append(o); } else { o.style.left = o.style.top = ""; slot.append(o); }
-    if (!slots.querySelector(".orn")) { $("hang").textContent = "Our tree is complete ✨"; show(); } else $("hang").textContent = "Drag each photo onto the tree 🎄";
+    if (!slots.querySelector(".orn")) { $("hang").textContent = "Our tree is complete ✨"; } else $("hang").textContent = "Drag each photo onto the tree 🎄";
   };
   addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", up);
 }; }
@@ -135,7 +135,7 @@ function tick() { const t = Math.max(0, Math.ceil((END - Date.now()) / 1000));
   [["ch", t / 3600 % 24], ["cm", t / 60 % 60], ["cs", t % 60]].forEach(([id, v]) => $(id).textContent = String(Math.floor(v)).padStart(2, "0"));
   if (!t) { clearInterval(timer); $("ct").textContent = "Happy New Year"; $("open-msg").hidden = false; if ($("main").classList.contains("show")) show(); } }
 const timer = setInterval(tick, 250); tick();
-$("open-msg").onclick = () => { $("note").append($("fw")); $("note").showModal(); $("note").scrollTop = 0; show(); };
+$("open-msg").onclick = () => { $("note").append($("fw")); $("note").showModal(); $("note").scrollTop = 0; };
 $("nx").onclick = () => $("note").close();
 $("note").onclose = () => document.body.append($("fw"));
 
